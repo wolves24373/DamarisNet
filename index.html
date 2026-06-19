@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -56,7 +55,11 @@
         .modal-overlay.show { opacity: 1; visibility: visible; }
         .modal-content { position: relative; max-width: 90%; max-height: 90vh; animation: zoomIn 0.4s ease; }
         @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .modal-content img { max-width: 100%; max-height: 85vh; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: block; }
+        
+        /* Gambar Pop-Up ada efek hover agar terlihat bisa diklik */
+        .modal-content img { max-width: 100%; max-height: 85vh; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: block; cursor: pointer; transition: transform 0.3s; }
+        .modal-content img:hover { transform: scale(1.02); }
+        
         .close-btn {
             position: absolute; top: -15px; right: -15px; background-color: var(--red-net); color: white;
             width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; font-weight: bold;
@@ -93,11 +96,10 @@
             box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4); transition: transform 0.3s;
         }
         .btn-action:hover { transform: translateY(-3px); }
-        .menu-toggle { display: none; font-size: 1.5rem; color: var(--primary-blue); cursor: pointer; z-index: 1002; }
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--primary-blue); cursor: pointer; z-index: 1005; }
 
         /* --- HALAMAN (SLIDES) --- */
-        /* PERBAIKAN UNTUK LAPTOP: padding-top ditambah menjadi 170px agar sangat aman dari header */
-        main { padding-top: 170px; flex: 1; padding-bottom: 50px; } 
+        main { padding-top: 100px; flex: 1; padding-bottom: 50px; } 
         .slide { display: none; animation: fadeIn 0.5s ease; }
         .slide.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
@@ -108,7 +110,13 @@
         .card-box { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px var(--shadow); }
 
         /* --- BERANDA (HOME) --- */
-        .hero-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-top: 20px; }
+        .hero-layout { 
+            display: grid; 
+            grid-template-columns: 1.1fr 0.9fr; 
+            gap: 40px; 
+            align-items: center; 
+            margin-top: 20px; 
+        }
         .hero-text h1 { font-size: 2.8rem; font-weight: 800; color: var(--primary-blue); line-height: 1.2; margin-bottom: 15px; }
         .hero-text h1 span { color: var(--red-net); }
         .hero-text p { font-size: 1rem; color: var(--text-gray); margin-bottom: 30px; line-height: 1.6; }
@@ -116,9 +124,8 @@
         .feat-item { background: var(--white); padding: 12px 15px; border-radius: 12px; font-weight: 600; font-size: 0.85rem; color: var(--text-dark); box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--primary-blue); }
         .feat-item i { color: #16a34a; font-size: 1.1rem; }
         
-        /* GAMBAR BERANDA DIPERKECIL & DISESUAIKAN UNTUK LAPTOP */
         .hero-image { position: relative; margin-bottom: 20px; text-align: center; }
-        .hero-image img { width: 80%; margin: 0 auto; display: block; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); animation: float 6s ease-in-out infinite; }
+        .hero-image img { width: 95%; margin: 0 auto; display: block; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); animation: float 6s ease-in-out infinite; }
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
 
         /* --- LAYANAN & HARGA --- */
@@ -163,22 +170,38 @@
         /* RESPONSIVE KHUSUS MOBILE (HP)             */
         /* ========================================= */
         @media (max-width: 768px) {
-            main { padding-top: 180px; } 
+            main { padding-top: 85px !important; } 
 
             .brand-name { font-size: 1.3rem; }
-            .menu-toggle { display: block; }
-            .nav-links { position: fixed; top: 0; right: -100%; width: 80%; height: 100vh; background: white; flex-direction: column; justify-content: center; box-shadow: -5px 0 20px rgba(0,0,0,0.1); transition: 0.3s; }
+            .menu-toggle { display: block; z-index: 1005; }
+            
+            /* PERBAIKAN MENU HP: SETENGAH LAYAR & TIDAK TUTUPI LOGO KIRI */
+            .nav-links { 
+                position: fixed; 
+                top: 0; 
+                right: -100%; 
+                width: 55%; /* Hanya menutupi sekitar 55% layar kanan */
+                max-width: 260px; /* Batas maksimal lebar menu agar tetap manis */
+                height: 100vh; 
+                background: white; 
+                flex-direction: column; 
+                justify-content: flex-start; 
+                padding-top: 90px; /* Teks menu turun agar tidak menabrak tombol X */
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1); 
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+                z-index: 1001; 
+                border-top-left-radius: 20px;
+                border-bottom-left-radius: 20px;
+            }
             .nav-links.active { right: 0; }
-            .nav-links a { font-size: 1.1rem; }
+            .nav-links li { width: 100%; text-align: center; margin-bottom: 10px; }
+            .nav-links a { font-size: 1.1rem; display: block; padding: 10px 0; }
             
-            .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 20px; margin-top: 20px; }
-            
-            .hero-text h1 { font-size: 1.9rem; line-height: 1.4; } 
-            
+            .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 20px; margin-top: 15px !important; }
+            .hero-text h1 { font-size: 2.1rem; line-height: 1.4; } 
             .features-grid { grid-template-columns: 1fr; text-align: left; margin-top: 25px; }
-            
             .hero-image { padding: 0; margin-top: 30px; margin-bottom: 40px; text-align: center; }
-            .hero-image img { width: 75%; margin: 0 auto; display: block; border-radius: 15px; }
+            .hero-image img { width: 85%; margin: 0 auto; display: block; border-radius: 15px; }
 
             .price-row { flex-direction: column; text-align: center; gap: 15px; }
             .price-info { padding: 10px 0; } .price-amount { text-align: center; }
@@ -192,12 +215,13 @@
     <div id="promoModal" class="modal-overlay">
         <div class="modal-content">
             <span class="close-btn" onclick="tutupModal()"><i class="fa-solid fa-xmark"></i></span>
-            <img src="famlet.jpeg" alt="Pamflet Damaris Net" onerror="this.src='https://via.placeholder.com/600x800?text=Pamflet+Damaris+Net';">
+            <img src="famlet.jpeg" alt="Pamflet Damaris Net" onclick="klikPopUp()" onerror="this.src='https://via.placeholder.com/600x800?text=Pamflet+Damaris+Net';">
         </div>
     </div>
 
     <header>
         <div class="container nav-wrapper">
+            
             <div class="brand" onclick="navigate('home')">
                 <i class="fa-solid fa-wifi logo-icon"></i>
                 <div class="brand-name"><span class="damaris">Damaris</span><span class="net">Net</span></div>
@@ -222,7 +246,7 @@
                     <h1>Internet Cepat & Stabil Untuk <span>Rumah Anda!</span></h1>
                     <p>Kini hadir untuk membantu mengatasi kesulitan Anda. Solusi internet cerdas tanpa batas untuk menunjang aktivitas streaming, gaming, dan belajar online keluarga.</p>
                     <div class="features-grid">
-                        <div class="feat-item"><i class="fa-solid fa-infinity"></i> Unlimited Tanpa Kuota</div>
+                        <div class="feat-item"><i class="fa-solid fa-infinity"></i> Unlimited Tanpa Batas Kuota</div>
                         <div class="feat-item"><i class="fa-solid fa-headset"></i> Layanan CS 24/7</div>
                         <div class="feat-item"><i class="fa-solid fa-bolt"></i> Instalasi Cepat</div>
                         <div class="feat-item"><i class="fa-solid fa-router"></i> Router Wi-Fi Modern</div>
@@ -321,10 +345,13 @@
             <div class="card-box">
                 <h3 style="color: var(--primary-blue); font-size: 1.6rem; margin-bottom: 15px; text-align: center;">Area Jangkauan (Coverage Area)</h3>
                 <p style="color: var(--text-gray); text-align: center; margin-bottom: 25px;">Berikut adalah titik-titik lokasi yang sudah tercover oleh jaringan Fiber Optic Damaris Net.</p>
+                
                 <div style="text-align: center;">
-                    <img src="lokasi-tercover.jpg" alt="Peta Lokasi Tercover" onerror="this.src='https://via.placeholder.com/800x400?text=Silakan+masukkan+gambar+lokasi+tercover+di+sini';" style="max-width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 2px solid var(--primary-blue);">
+                    <img src="lokasi-tercover.jpg" alt="Peta Lokasi Tercover" 
+                         style="width: 100%; max-width: 700px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 3px dashed var(--primary-blue); padding: 5px; background: #fff;" 
+                         onerror="this.src='https://via.placeholder.com/800x400?text=Silakan+masukkan+gambar+lokasi+tercover+di+sini';">
                 </div>
-            </div>
+                </div>
         </section>
 
         <section id="register" class="slide">
@@ -387,8 +414,8 @@
 
             <div class="card-box" style="margin-top: 40px; padding: 25px;">
                 <h3 style="text-align: center; color: var(--primary-blue); margin-bottom: 10px; font-size: 1.6rem;">Lokasi Kantor Utama</h3>
-                <p style="text-align: center; color: var(--text-gray); margin-bottom: 25px;">Jl. Cirengkol, Cikembar, Kabupaten Sukabumi, Jawa Barat</p>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31666.974836473557!2d106.7508003!3d-6.9734994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68339bd3dbbb8b%3A0xc47e305e55cd7827!2sCikembar%2C%20Sukabumi%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                <p style="text-align: center; color: var(--text-gray); margin-bottom: 25px;">Jl. Situkiruh, Desa Mekarwangi, Kecamatan Cikadu, Kabupaten Cianjur, Jawa Barat</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.5159363299076!2d107.21651967431468!3d-7.295781271714787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e687d6b4d7e4471%3A0x2b5de061f6eae3b0!2sDamaris%20Print!5e0!3m2!1sid!2sid!4v1781685272987!5m2!1sid!2sid"
                         width="100%" 
                         height="350" 
                         style="border:0; border-radius: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);" 
@@ -404,7 +431,7 @@
     <footer>
         <div class="footer-icon"><i class="fa-solid fa-bullhorn"></i></div>
         <marquee class="footer-marquee" scrollamount="7">
-            🌟 PROMO SPESIAL DAMARIS NET! Hubungi kami segera untuk mendapatkan penawaran pemasangan WiFi terbaik di Cikembar. Internet Cepat, Stabil, dan 100% Tanpa Kuota (Unlimited). Solusi tepat untuk UMKM, Streamer, dan Rumah Tangga! 🌟
+            🌟 PROMO SPESIAL DAMARIS NET! Hubungi kami segera untuk mendapatkan penawaran pemasangan WiFi terbaik di Kecamatan Cikadu. Internet Cepat, Stabil, dan 100% Tanpa BatasKuota (Unlimited). Solusi tepat untuk UMKM, Streamer, dan Rumah Tangga! 🌟
         </marquee>
     </footer>
 
@@ -421,6 +448,13 @@
 
         function tutupModal() {
             document.getElementById('promoModal').classList.remove('show');
+        }
+
+        // Fungsi Baru untuk navigasi lewat pop-up
+        function klikPopUp() {
+            tutupModal(); // Tah ie menu pop up anu langsung
+            // ngaarahkeun menu Harga Paket (nav-item index ke 1)
+            navigate('pricing', document.querySelectorAll('.nav-item')[1]); 
         }
 
         window.onclick = function(event) {
@@ -475,43 +509,5 @@
             window.open(`https://wa.me/${adminPhone}?text=${text}`, "_blank");
         }
     </script>
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script>
 </body>
 </html>
